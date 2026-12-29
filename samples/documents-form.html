@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home Loan Document Upload</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 660px; margin: 32px auto; padding: 0 16px; line-height: 1.5; }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    .dropzone { border: 2px dashed #8c959f; border-radius: 8px; padding: 16px; color: #59636e; }
+  </style>
+</head>
+<body>
+  <h1>Home Loan Document Upload</h1>
+  <form aria-label="Home Loan Document Upload">
+    <div class="field">
+      <label for="phone">Contact phone number *</label>
+      <input id="phone" name="phone" type="tel" required>
+    </div>
+
+    <div class="field">
+      <label for="photo-id">Government-issued photo ID *</label>
+      <input id="photo-id" name="photo_id" type="file" accept=".pdf,.jpg,.png" required aria-describedby="photo-id-hint">
+      <small id="photo-id-hint">Passport or driver's license. Up to 4 MB.</small>
+    </div>
+
+    <div class="field">
+      <label for="payslips">Last 3 months of pay slips *</label>
+      <input id="payslips" name="payslips" type="file" accept="application/pdf" multiple required data-max-size="10 MB" aria-describedby="payslips-hint">
+      <small id="payslips-hint">Upload each monthly pay slip as a PDF.</small>
+    </div>
+
+    <div class="field">
+      <div
+        class="dropzone"
+        role="button"
+        tabindex="0"
+        data-upload
+        data-required="true"
+        data-accept=".pdf,image/png"
+        data-max-size="5 MB"
+        aria-label="Proof of current address"
+        aria-describedby="address-hint"
+      >
+        Drop your utility bill or council tax letter here
+      </div>
+      <small id="address-hint">Dated within the last 90 days.</small>
+    </div>
+
+    <div class="field">
+      <label for="extra-income">Additional income evidence (optional)</label>
+      <input id="extra-income" name="extra_income" type="file" accept=".pdf,.docx">
+    </div>
+
+    <button type="submit">Upload documents</button>
+  </form>
+</body>
+</html>

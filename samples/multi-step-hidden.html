@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Visa Application</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 660px; margin: 32px auto; padding: 0 16px; line-height: 1.5; }
+    .step-indicator { color: #59636e; margin-bottom: 16px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="date"], select, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+    fieldset { margin-bottom: 16px; padding: 12px; }
+    .nav { display: flex; gap: 8px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Visitor Visa Application</h1>
+  <p class="step-indicator" data-step-progress>Step 1 of 3</p>
+
+  <form id="visa-form" aria-label="Visitor Visa Application">
+    <section data-step="1" data-step-title="Personal details">
+      <h2>Personal details</h2>
+
+      <div class="field">
+        <label for="legal-name">Full legal name *</label>
+        <input id="legal-name" name="legal_name" type="text" required>
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of birth *</label>
+        <input id="dob" name="dob" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="nationality">Nationality *</label>
+        <select id="nationality" name="nationality" required>
+          <option value="">Select country</option>
+          <option value="GB">United Kingdom</option>
+          <option value="US">United States</option>
+          <option value="IN">India</option>
+        </select>
+      </div>
+    </section>
+
+    <section data-step="2" data-step-title="Travel and stay" hidden>
+      <h2>Travel and stay</h2>
+
+      <fieldset>
+        <legend>Main purpose of visit *</legend>
+        <label><input type="radio" name="visit_purpose" value="tourism" required> Tourism</label>
+        <label><input type="radio" name="visit_purpose" value="business"> Business</label>
+        <label><input type="radio" name="visit_purpose" value="family"> Visiting family</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="arrival-date">Planned arrival date *</label>
+        <input id="arrival-date" name="arrival_date" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="stay-address">Hotel or host address (optional)</label>
+        <textarea id="stay-address" name="stay_address" rows="3"></textarea>
+      </div>
+    </section>
+
+    <section data-step="3" data-step-title="Supporting documents" style="display: none" aria-hidden="true">
+      <h2>Supporting documents</h2>
+
+      <div class="field">
+        <label for="passport-scan">Passport photo page *</label>
+        <input id="passport-scan" name="passport_scan" type="file" accept=".pdf,image/jpeg,image/png" required aria-describedby="passport-hint">
+        <small id="passport-hint">Color scan of the bio page. Max 5 MB.</small>
+      </div>
+
+      <div class="field">
+        <label for="bank-statements">Recent bank statements *</label>
+        <input id="bank-statements" name="bank_statements" type="file" accept="application/pdf" multiple required data-max-size="10 MB" aria-describedby="bank-hint">
+        <small id="bank-hint">Last 3 months showing your name and balance.</small>
+      </div>
+
+      <div class="field">
+        <label for="invitation-letter">Invitation letter (optional)</label>
+        <input id="invitation-letter" name="invitation_letter" type="file" accept=".pdf">
+      </div>
+    </section>
+
+    <div class="nav">
+      <button type="button" id="prev-btn" disabled>Back</button>
+      <button type="button" id="next-btn">Next step</button>
+      <button type="submit" id="submit-btn" hidden>Submit application</button>
+    </div>
+  </form>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll('[data-step]'));
+    const indicator = document.querySelector('[data-step-progress]');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    let current = 0;
+
+    function showStep(index) {
+      current = index;
+      steps.forEach((step, i) => {
+        const active = i === current;
+        step.hidden = !active;
+        step.style.display = active ? '' : 'none';
+        step.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      indicator.textContent = `Step ${current + 1} of ${steps.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.hidden = current === steps.length - 1;
+      submitBtn.hidden = current !== steps.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => showStep(Math.max(0, current - 1)));
+    nextBtn.addEventListener('click', () => showStep(Math.min(steps.length - 1, current + 1)));
+  </script>
+</body>
+</html>

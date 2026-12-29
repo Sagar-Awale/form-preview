@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Benefit Claim</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 660px; margin: 32px auto; padding: 0 16px; line-height: 1.5; }
+    .stepper { display: flex; gap: 16px; list-style: none; padding: 0; margin: 0 0 16px; color: #59636e; }
+    .stepper [aria-current="step"] { font-weight: 700; color: #0969da; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Housing Benefit Claim</h1>
+  <p data-step-progress>Step 1 of 3</p>
+
+  <ol class="stepper" data-step-nav>
+    <li aria-current="step">1. About you</li>
+    <li>2. Household income</li>
+    <li>3. Supporting documents</li>
+  </ol>
+
+  <form id="dynamic-form" aria-label="Housing Benefit Claim">
+    <div id="step-host" data-step="1" data-step-title="About you">
+      <h2>About you</h2>
+      <div class="field">
+        <label for="claimant-name">Full name *</label>
+        <input id="claimant-name" name="claimant_name" type="text" required>
+      </div>
+      <div class="field">
+        <label for="national-id">National insurance / ID number *</label>
+        <input id="national-id" name="national_id" type="text" required>
+      </div>
+    </div>
+
+    <button type="button" id="next-step-btn" data-next-step>Next step</button>
+  </form>
+
+  <script>
+    // Later steps are NOT in the DOM at the start; they only load when the user clicks Next.
+    const laterSteps = [
+      {
+        title: 'Household income',
+        html: `
+          <h2>Household income</h2>
+          <div class="field">
+            <label for="monthly-income">Monthly household income *</label>
+            <input id="monthly-income" name="monthly_income" type="number" required>
+          </div>
+        `
+      },
+      {
+        title: 'Supporting documents',
+        html: `
+          <h2>Supporting documents</h2>
+          <div class="field">
+            <label for="tenancy">Tenancy agreement *</label>
+            <input id="tenancy" name="tenancy" type="file" accept=".pdf" required>
+          </div>
+        `
+      }
+    ];
+
+    let stepIndex = 0;
+    const host = document.getElementById('step-host');
+    const progress = document.querySelector('[data-step-progress]');
+    const nextBtn = document.getElementById('next-step-btn');
+
+    nextBtn.addEventListener('click', () => {
+      if (stepIndex < laterSteps.length) {
+        const next = laterSteps[stepIndex];
+        stepIndex += 1;
+        host.setAttribute('data-step', String(stepIndex + 1));
+        host.setAttribute('data-step-title', next.title);
+        host.innerHTML = next.html;
+        progress.textContent = `Step ${stepIndex + 1} of 3`;
+        if (stepIndex === laterSteps.length) {
+          nextBtn.textContent = 'Submit claim';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
