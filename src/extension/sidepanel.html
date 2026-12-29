@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form preview</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Form preview</h1>
+      <span class="readonly-pill" title="Only reads the current page. Never fills, clicks, submits, or sends data anywhere.">Read-only</span>
+    </div>
+    <button id="refresh-btn" type="button" class="btn btn-secondary">Refresh</button>
+  </header>
+
+  <main id="app" class="content" aria-live="polite">
+    <p class="status-message">Reading the current page…</p>
+  </main>
+
+  <script src="../core/checklist.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
