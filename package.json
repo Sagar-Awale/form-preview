@@ -1,0 +1,13 @@
+{
+  "name": "form-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that lists every question and required document in a long online form before you start.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve-samples": "node scripts/serve-samples.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

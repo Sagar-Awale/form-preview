@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Form preview",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Lists every question and required document in a long online form before you start, so you can gather everything first.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Preview form questions and documents"
+  },
+  "side_panel": {
+    "default_path": "src/extension/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "src/extension/background.js"
+  }
+}
